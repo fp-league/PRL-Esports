@@ -22,7 +22,7 @@ function setData(o){
   o.points = Array.isArray(o.points) && o.points.length ? o.points.map(n => Math.max(0, Math.min(100, +n || 0))).slice(0, 30) : [25,18,15,12,10,8,6,4,2,1];
   if (o.tiers && typeof o.tiers === 'object') for (const t of Object.values(o.tiers)) ['drivers','calendar','results'].forEach(k => { if (!Array.isArray(t[k])) t[k] = []; });
   // migrate old single-tier format
-  if (!o.tiers) { o.tiers = { t1:{ name:'Tier 1', drivers:o.drivers||[], calendar:o.calendar||[], results:o.results||[] }, t2:{ name:'Tier 2', drivers:[], calendar:[], results:[] } }; }
+  if (!o.tiers) { o.tiers = { t1:{ name:'Tier 1', drivers:o.drivers||[], calendar:o.calendar||[], results:o.results||[] } }; }
   delete o.drivers; delete o.calendar; delete o.results;
   o.teams = o.teams || []; o.news = o.news || []; o.transfers = o.transfers || []; o.hall = o.hall || []; o.archive = o.archive || []; o.live = o.live || { mode:'auto', url:'', note:'' };
   if (!o.tiers[tier]) tier = Object.keys(o.tiers)[0];
@@ -1176,6 +1176,8 @@ const rerenderAdmin = () => { const b = document.getElementById('adminBody'); if
 function syncTierUI(){
   const box = document.getElementById('tierSwitch'); if (!box || !D) return;
   const ids = tierIds();
+  box.hidden = ids.length < 2;
+  if (box.hidden) return;
   if (box.dataset.ids !== ids.join() + ids.map(i => tierName(i)).join()) {
     box.dataset.ids = ids.join() + ids.map(i => tierName(i)).join();
     box.innerHTML = `<span class="ts-pill"></span>` + ids.map(id => `<button type="button" data-tier="${id}">${esc(tierName(id))}</button>`).join('');
