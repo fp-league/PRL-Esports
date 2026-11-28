@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRL Esports</title>
+<meta name="description" content="PRL Esports — the organisation behind the Pinnacle Racing League.">
+<meta property="og:title" content="PRL Esports">
+<meta property="og:description" content="The organisation behind the Pinnacle Racing League.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Titillium+Web:wght@300;400;600;700;900&display=swap">
+<style>
+/* Layout: an organisation page, not a second timing board — the hub
+   already is one. Wide quiet bands, one strong opener, and the league's
+   own live figures pulled from its data file so nothing here goes stale.
+
+   Palette and typefaces come from the Pinnacle Racing League's stylesheet
+   so the three PRL sites read as one organisation. */
+:root {
+    color-scheme: dark;
+
+    --or:     #ff6a00;   /* 6.9:1 on the black — carries text, not only fills */
+    --or-lit: #ff8c1a;   /* 8.5:1 */
+    --or-ink: #0a0a0a;   /* on the orange: 6.9:1, where white would be 2.9 */
+
+    --bk:   #0a0a0a;
+    --bk2:  #121212;
+    --bk3:  #1b1b1b;
+    --line: #2a2a2a;
+    --line-lit: #3d3d3d;
+
+    --wh:    #ffffff;
+    --mut:   #b4b4b4;   /* 9.6:1 */
+    --faint: #7c7c7c;   /* 4.6:1 — labels and rules */
+
+    --disp: 'Russo One', 'Arial Narrow', sans-serif;
+    --body: 'Titillium Web', system-ui, -apple-system, sans-serif;
+
+    --gutter:   max(20px, env(safe-area-inset-left, 0px));
+    --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { min-height: 100%; background: var(--bk); scroll-behavior: smooth; }
+body {
+    background: var(--bk); color: var(--wh);
+    font-family: var(--body); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+.wrap {
+    width: 100%; max-width: 1080px; margin-inline: auto;
+    padding-left: var(--gutter); padding-right: var(--gutter-r);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--or-lit); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--disp); font-weight: 400; text-transform: uppercase; }
+
+.label {
+    font-size: 0.67rem; font-weight: 700; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--or);
+}
+
+/* ── masthead ──────────────────────────────────────────── */
+.top { border-bottom: 1px solid var(--line); position: sticky;
+       top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bk); }
+body::before { content: ''; position: fixed; inset: 0 0 auto;
+               height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bk); }
+.top-in { display: flex; align-items: center; justify-content: space-between;
+          gap: 1rem; padding-block: 0.9rem; }
+.mark { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.mark img { height: 30px; width: auto; display: block; }
+.mark b { font-family: var(--disp); font-weight: 400; font-size: 1.15rem; letter-spacing: 0.02em; }
+.mark b i { font-style: normal; color: var(--or); }
+.top nav { display: flex; gap: 1.5rem; }
+.top nav a {
+    font-size: 0.73rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--mut); text-decoration: none;
+    transition: color 0.18s;
+}
+.top nav a:hover { color: var(--or); }
+@media (max-width: 620px) { .top nav { display: none; } }
+
+/* ── hero ──────────────────────────────────────────────── */
+.hero { padding-block: clamp(3rem, 9vw, 5.6rem) clamp(2rem, 5vw, 3rem); }
+.hero .label { margin-bottom: 1rem; }
+.hero h1 {
+    font-size: clamp(2.3rem, 8vw, 4.4rem); line-height: 1.04;
+    text-wrap: balance; margin-bottom: 1.1rem;
+}
+.hero h1 em { font-style: normal; color: var(--or); }
+.hero p {
+    max-width: 50ch; font-size: clamp(1rem, 2.3vw, 1.12rem);
+    color: var(--mut); font-weight: 300; line-height: 1.7;
+}
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.9rem; }
+.btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em;
+    padding: 0.8rem 1.4rem; border-radius: 2px; text-decoration: none;
+    border: 1px solid transparent; transition: filter 0.18s, transform 0.18s, border-color 0.18s;
+}
+.btn-fill { background: var(--or); color: var(--or-ink); }
+.btn-fill:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-line { border-color: var(--line-lit); color: var(--wh); }
+.btn-line:hover { border-color: var(--or); color: var(--or); }
+.btn[aria-disabled="true"] { background: var(--bk3); color: var(--faint);
+    border-color: var(--line); cursor: default; }
+.btn[aria-disabled="true"]:hover { filter: none; transform: none; border-color: var(--line); }
+
+/* ── live figures ──────────────────────────────────────── */
+.figures { border-block: 1px solid var(--line); background: var(--bk2); }
+.figures-in {
+    padding-block: clamp(1.6rem, 4vw, 2.3rem);
+    display: grid; gap: 1.4rem;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.fig dt {
+    font-size: 0.63rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--faint); margin-bottom: 0.3rem;
+}
+.fig dd {
+    font-family: var(--disp); font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+    line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+.fig dd small { font-size: 0.5em; color: var(--mut); display: block;
+                font-family: var(--body); font-weight: 400; letter-spacing: 0.04em;
+                text-transform: none; margin-top: 0.2rem; }
+.feed-note { font-size: 0.7rem; color: var(--faint); padding-bottom: 1.2rem; }
+
+/* ── sections ──────────────────────────────────────────── */
+section.band { padding-block: clamp(2.8rem, 8vw, 4.6rem); }
+section.band + section.band { border-top: 1px solid var(--line); }
+.band h2 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin-block: 0.6rem 1.1rem; }
+.band > .wrap > p { color: var(--mut); font-weight: 300; max-width: 56ch; }
+
+/* the championship */
+.champ {
+    margin-top: 1.8rem; display: grid; gap: 0;
+    grid-template-columns: 4px 1fr;
+    border: 1px solid var(--line); background: var(--bk2);
+}
+.champ-stripe { background: var(--or); }
+.champ-body { padding: clamp(1.4rem, 4vw, 2rem); }
+.champ h3 { font-size: clamp(1.3rem, 4vw, 1.8rem); margin-bottom: 0.35rem; }
+.champ .sub { color: var(--mut); font-weight: 300; margin-bottom: 1.3rem; }
+.champ ul { list-style: none; display: grid; gap: 0.55rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 1.5rem; }
+.champ li { display: flex; gap: 0.6rem; align-items: baseline;
+            font-size: 0.92rem; color: var(--mut); font-weight: 300; }
+.champ li::before { content: '▸'; color: var(--or); flex: none; }
+
+/* the points ladder — the one table only this subject has */
+.points { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.4rem; }
+.pt {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-width: 54px; padding: 0.5rem 0.4rem;
+    border: 1px solid var(--line); background: var(--bk3); border-radius: 2px;
+}
+.pt b { font-family: var(--disp); font-size: 1.05rem; line-height: 1;
+        font-variant-numeric: tabular-nums; }
+.pt span { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em;
+           text-transform: uppercase; color: var(--faint); margin-top: 0.25rem; }
+.pt:first-child { border-color: var(--or); }
+.pt:first-child b { color: var(--or); }
+
+/* grid of plain cards */
+.cards { display: grid; gap: 1.2rem; margin-top: 1.8rem;
+         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { border: 1px solid var(--line); background: var(--bk2);
+        padding: 1.4rem; border-radius: 2px; }
+.card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+.card p { color: var(--mut); font-weight: 300; font-size: 0.93rem; line-height: 1.7; }
+
+/* ── foot ──────────────────────────────────────────────── */
+.foot { border-top: 1px solid var(--line); }
+.foot-in {
+    padding-block: 2rem; display: flex; flex-wrap: wrap;
+    gap: 0.8rem 2rem; align-items: center; justify-content: space-between;
+    font-size: 0.72rem; color: var(--faint); letter-spacing: 0.06em;
+}
+.foot nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.foot a { color: var(--mut); text-decoration: none; }
+.foot a:hover { color: var(--or); }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="./">
+      <img src="assets/logo.png" alt="" width="30" height="30">
+      <b>PR<i>L</i> ESPORTS</b>
+    </a>
+    <nav>
+      <a href="#championship">Championship</a>
+      <a href="#format">Format</a>
+      <a href="#join">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <p class="label">The organisation</p>
+    <h1>We run the <em>Pinnacle<br>Racing League</em>.</h1>
+    <p>PRL Esports organises competitive F1 racing — a full season with a fixed
+       calendar, two tiers, a points championship and results that are reviewed
+       before they are published.</p>
+    <div class="hero-cta">
+      <a class="btn btn-fill" href="https://fp-league.github.io/PRL/">Standings &amp; results →</a>
+      <a class="btn btn-line" id="joinBtn" href="#join">Get involved</a>
+    </div>
+  </section>
+
+  <section class="figures">
+    <div class="wrap">
+      <dl class="figures-in" id="figures">
+        <div class="fig"><dt>Season</dt><dd id="figSeason">—</dd></div>
+        <div class="fig"><dt>Tiers</dt><dd id="figTiers">—</dd></div>
+        <div class="fig"><dt>Drivers signed</dt><dd id="figDrivers">—</dd></div>
+        <div class="fig"><dt>Constructors</dt><dd id="figTeams">—</dd></div>
+      </dl>
+      <p class="feed-note" id="feedNote">Reading the league&rsquo;s entry list&hellip;</p>
+    </div>
+  </section>
+
+  <section class="band" id="championship">
+    <div class="wrap">
+      <p class="label">What we run</p>
+      <h2>One championship, two tiers</h2>
+      <p>Drivers are placed in a tier by pace and race craft, and race for a constructor
+         for the season. Both tiers run their own championship.</p>
+
+      <div class="champ">
+        <div class="champ-stripe"></div>
+        <div class="champ-body">
+          <h3>Pinnacle Racing League</h3>
+          <p class="sub" id="champSub">F1 26</p>
+          <ul>
+            <li>Tier 1 and Tier 2, each with its own title fight</li>
+            <li>A driver and a constructor championship</li>
+            <li>Full grid of real constructors</li>
+            <li>Classification published after every round</li>
+          </ul>
+          <a class="btn btn-fill" href="https://fp-league.github.io/PRL/">Open the league site →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="format">
+    <div class="wrap">
+      <p class="label">How a season runs</p>
+      <h2>Race weekend</h2>
+      <p>Every round is run to the same shape, so a result means the same thing in
+         round one as it does in the title decider.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Qualifying</h3>
+          <p>The grid is set on the night. Miss qualifying and you start from the back
+             rather than being left out of the round.</p>
+        </div>
+        <div class="card">
+          <h3>The race</h3>
+          <p>One race per round, run under the league's sporting rules. Race control
+             watches it live and flags incidents as they happen.</p>
+        </div>
+        <div class="card">
+          <h3>Stewarding</h3>
+          <p>Incidents go to the stewards after the flag. Penalties are applied to the
+             classification before it is published, so the table never has to be
+             corrected afterwards.</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:2.6rem">Points</h2>
+      <p>Top ten score, on the standard ladder.</p>
+      <div class="points" id="pointsLadder" aria-label="Points awarded by finishing position"></div>
+    </div>
+  </section>
+
+  <section class="band" id="join">
+    <div class="wrap">
+      <p class="label">Get involved</p>
+      <h2>Three ways in</h2>
+      <p>The league takes new people between rounds, and not only drivers.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Drive</h3>
+          <p>Put your name down for a seat. New drivers are placed in a tier after a
+             look at their pace, and picked up by a constructor with a vacancy.</p>
+        </div>
+        <div class="card">
+          <h3>Run a team</h3>
+          <p>Take a constructor, sign two drivers and manage them through the season,
+             including the transfer window.</p>
+        </div>
+        <div class="card">
+          <h3>Race control</h3>
+          <p>Help officiate — watch races live, log incidents and sit on the stewarding
+             panel that decides them.</p>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-fill" id="discordBtn" href="#join" aria-disabled="true">Discord link not set</a>
+        <a class="btn btn-line" href="https://fp-league.github.io/PRL/">See the current grid →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>PRL ESPORTS</span>
+    <nav>
+      <a href="https://fp-league.github.io/PRL/">Pinnacle Racing League</a>
+      <a href="https://fp-league.github.io/PRL-HUB/">Hub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ── the one thing to edit ──────────────────────────────
+   Paste the server invite between the quotes and the button on the
+   "Get involved" section turns on by itself. Left empty, it stays
+   visibly disabled rather than linking somewhere broken. */
+const DISCORD_INVITE = '';
+
+/* The league's own data file, read straight from its repository. The
+   figures below are therefore the league's, not a copy of them that
+   quietly goes stale the first time somebody signs a driver.
+   raw.githubusercontent.com sends access-control-allow-origin: *, so the
+   cross-origin read is allowed; everything still renders without it. */
+const LEAGUE_DATA = 'https://raw.githubusercontent.com/fp-league/PRL/main/data.json';
+
+const $ = id => document.getElementById(id);
+
+if (DISCORD_INVITE) {
+    const b = $('discordBtn');
+    b.href = DISCORD_INVITE;
+    b.textContent = 'Join the Discord →';
+    b.removeAttribute('aria-disabled');
+    b.rel = 'noopener';
+}
+
+/* The points ladder is drawn from the league's own array once it loads,
+   and from the standard one until then, so the section is never empty. */
+function drawPoints(points) {
+    const el = $('pointsLadder');
+    el.innerHTML = '';
+    points.forEach((p, i) => {
+        const d = document.createElement('div');
+        d.className = 'pt';
+        d.innerHTML = '<b></b><span></span>';
+        d.querySelector('b').textContent = p;
+        d.querySelector('span').textContent = 'P' + (i + 1);
+        el.appendChild(d);
+    });
+}
+drawPoints([25, 18, 15, 12, 10, 8, 6, 4, 2, 1]);
+
+(async () => {
+    const note = $('feedNote');
+    try {
+        const res = await fetch(LEAGUE_DATA, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const d = await res.json();
+
+        const tiers = d.tiers && typeof d.tiers === 'object' ? Object.values(d.tiers) : [];
+        const drivers = tiers.reduce((n, t) => n + ((t && t.drivers) || []).length, 0);
+        const named = tiers.filter(t => (t.drivers || []).length).length;
+
+        if (d.league && d.league.season) {
+            $('figSeason').textContent = d.league.season.replace(/^.*—\s*/, '');
+            $('champSub').textContent = d.league.season;
+        }
+        $('figTiers').innerHTML = '';
+        $('figTiers').append(String(tiers.length));
+        if (named && named < tiers.length) {
+            const s = document.createElement('small');
+            s.textContent = named + ' with drivers signed';
+            $('figTiers').append(s);
+        }
+        $('figDrivers').textContent = drivers || '—';
+        $('figTeams').textContent = (d.teams || []).length || '—';
+
+        if (Array.isArray(d.points) && d.points.length) drawPoints(d.points);
+
+        note.textContent = 'Figures read live from the league entry list.';
+    } catch (err) {
+        // The page is complete without this; say so plainly rather than
+        // leaving four em-dashes with no explanation.
+        note.textContent = 'Live figures unavailable right now — the league site has the current grid.';
+        console.warn('league feed:', err);
+    }
+})();
+</script>
+
+</body>
+</html>
