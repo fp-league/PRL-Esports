@@ -1,0 +1,43 @@
+{
+ "league": {
+  "name": "PRL Esports",
+  "full": "PRL Esports",
+  "season": "Season 1"
+ },
+ "points": [
+  25,
+  18,
+  15,
+  12,
+  10,
+  8,
+  6,
+  4,
+  2,
+  1
+ ],
+ "teams": [],
+ "tiers": {
+  "t1": {
+   "name": "Tier 1",
+   "drivers": [],
+   "calendar": [],
+   "results": []
+  },
+  "t2": {
+   "name": "Tier 2",
+   "drivers": [],
+   "calendar": [],
+   "results": []
+  }
+ },
+ "news": [],
+ "transfers": [],
+ "hall": [],
+ "archive": [],
+ "live": {
+  "mode": "auto",
+  "url": "",
+  "note": ""
+ }
+}

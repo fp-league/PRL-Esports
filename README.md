@@ -1,36 +1,31 @@
-The PRL Esports organisation site.
+# PRL Esports
 
 https://fp-league.github.io/PRL-Esports/
 
-One static page, no build step. Sibling sites:
+The same league engine as the Pinnacle Racing League site, pointed at this
+repository and starting from an empty season.
 
-- Pinnacle Racing League — https://fp-league.github.io/PRL/
-- Hub — https://fp-league.github.io/PRL-HUB/
+## Pages
+Home · Standings · Transfers · News · Teams · Drivers · Calendar · Results · Admin (passcode)
 
-## Live figures
+## Files
+- `index.html` – page shell and navigation
+- `style.css` – all styling
+- `app.js` – pages, standings engine, admin panel
+- `data.json` – **all league data**. Updated automatically by the Admin page.
+- `assets/logo.png` – replace to change the badge
 
-The season, tier count, driver count, constructor count and points ladder
-are read at page load from the league's own `data.json`:
+## Updating the site
+Open the site → 🔒 Admin → passcode. The first time on each device, paste a GitHub
+fine-grained token (owner **fp-league**, repo **PRL-Esports**, *Contents: Read and write*).
+It must be a different token from the league site's — each one is scoped to its own repo.
 
-    https://raw.githubusercontent.com/fp-league/PRL/main/data.json
+## Hosting (GitHub Pages)
+Repo → Settings → Pages → Source: *Deploy from a branch* → `main` / root → Save.
 
-So signing a driver on the league site updates this page too, with nothing
-to edit here. If that read fails the page still renders and says the live
-figures are unavailable.
-
-## The one thing to edit
-
-Near the top of the `<script>` block:
-
-    const DISCORD_INVITE = "";
-
-Paste the server invite between the quotes and the Discord button on the
-"Get involved" section turns on. Left empty it stays visibly disabled
-rather than linking somewhere broken.
-
-## Branding
-
-Palette and typefaces are taken from the league site (orange on black,
-Russo One + Titillium Web) so the three PRL sites read as one
-organisation. `assets/logo.png` and `assets/favicon.png` are copies of the
-league's.
+## Why the keys are renamed
+This site and the Pinnacle Racing League site are both served from
+`fp-league.github.io`, so they share one localStorage and one Cache Storage.
+Everything that would have collided is namespaced here — `prle_gh_token`,
+`prle_gh_key_enc`, `prle_gate`, `prle_tier`, and the service worker cache
+`prl-esports-v1`. Leave those names alone unless you rename them on both sites.
